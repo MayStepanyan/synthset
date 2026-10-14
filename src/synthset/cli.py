@@ -17,7 +17,7 @@ def main(argv: list[str] | None = None) -> None:
     g.add_argument("--per-class", type=int, default=100,
                    help="target image count per class; existing images count toward it")
     g.add_argument("--model", choices=MODELS, default=MODELS[0],
-                   help="sd-turbo is ~4x faster with more artifacts")
+                   help="sd-turbo is faster but has visibly more artifacts")
     g.add_argument("--size", type=int, default=512, help="generation resolution in px; both models are trained at 512")
     g.add_argument("--steps", type=int, default=2, help="denoising steps; 1-4 for turbo models")
     g.add_argument("--batch", type=int, default=2, help="images per forward pass; raise only with more VRAM")

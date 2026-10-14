@@ -11,7 +11,7 @@ SDXL_TURBO_REPO = "stabilityai/sdxl-turbo"
 SD_TURBO_REPO = "stabilityai/sd-turbo"
 # The stock SDXL VAE produces NaNs in fp16.
 SDXL_VAE_FP16_REPO = "madebyollin/sdxl-vae-fp16-fix"
-MODELS = ("sdxl-turbo-8bit", "sd-turbo")
+MODELS = ("sdxl-turbo", "sd-turbo")
 
 # Turbo models are distilled to run without classifier-free guidance.
 TURBO_GUIDANCE = 0.0
@@ -22,19 +22,21 @@ IMAGE_NAME = "{:05d}.png"
 META_FILE = "meta.jsonl"
 
 
-class SDXLTurbo8bit:
+class SDXLTurbo:
     """SDXL-Turbo for 4 GB GPUs.
 
-    The 8-bit UNet and the VAE stay on the GPU; both text encoders run on the CPU because all three
-    don't fit together. Called like a diffusers pipeline.
+    UNet weights are stored in fp8 and upcast to fp16 layer by layer; the UNet and VAE stay on the
+    GPU and both text encoders run on the CPU, since all three don't fit together. Called like a
+    diffusers pipeline.
     """
 
     def __init__(self):
-        from diffusers import AutoencoderKL, BitsAndBytesConfig, StableDiffusionXLPipeline, UNet2DConditionModel
+        from diffusers import AutoencoderKL, StableDiffusionXLPipeline, UNet2DConditionModel
 
         unet = UNet2DConditionModel.from_pretrained(
-            SDXL_TURBO_REPO, subfolder="unet", variant="fp16", torch_dtype=torch.float16,
-            quantization_config=BitsAndBytesConfig(load_in_8bit=True))
+            SDXL_TURBO_REPO, subfolder="unet", variant="fp16", torch_dtype=torch.float16)
+        unet.enable_layerwise_casting(storage_dtype=torch.float8_e4m3fn, compute_dtype=torch.float16)
+        unet.to("cuda")
         vae = AutoencoderKL.from_pretrained(SDXL_VAE_FP16_REPO, torch_dtype=torch.float16).to("cuda")
         self.encoder = StableDiffusionXLPipeline.from_pretrained(
             SDXL_TURBO_REPO, unet=None, vae=None, torch_dtype=torch.float32)
@@ -52,8 +54,8 @@ class SDXLTurbo8bit:
 
 def load_pipeline(model: str):
     """Load one of MODELS onto the GPU."""
-    if model == "sdxl-turbo-8bit":
-        return SDXLTurbo8bit()
+    if model == "sdxl-turbo":
+        return SDXLTurbo()
     from diffusers import AutoPipelineForText2Image
     pipe = AutoPipelineForText2Image.from_pretrained(SD_TURBO_REPO, dtype=torch.float16, variant="fp16").to("cuda")
     pipe.vae.enable_slicing()  # batched VAE decode at 512px overflows 4 GB
