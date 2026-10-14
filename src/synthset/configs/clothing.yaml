@@ -1,0 +1,75 @@
+# Clothing: 25 classes in 7 groups of look-alikes.
+# Prompt = scene template with {item} = "<modifier> <variant>", then framing, then a style.
+groups:
+  tops:
+    t-shirt: [plain crew-neck t-shirt, graphic print t-shirt, oversized t-shirt, v-neck t-shirt]
+    polo shirt: [pique polo shirt, long-sleeve polo shirt, golf polo shirt]
+    button-up shirt: [oxford button-up shirt, flannel button-up shirt, linen button-up shirt, denim button-up shirt]
+    blouse: [silk blouse, ruffled blouse, peasant blouse, chiffon blouse]
+  knits:
+    sweater: [cable-knit sweater, crew-neck wool sweater, turtleneck sweater, fair isle sweater]
+    cardigan: [button-front cardigan, long open cardigan, chunky knit cardigan]
+    hoodie: [pullover hoodie, zip-up hoodie, oversized hoodie]
+    sweatshirt: [crew-neck sweatshirt, college sweatshirt, fleece sweatshirt]
+  outerwear:
+    jacket: [denim jacket, bomber jacket, leather jacket, windbreaker jacket, puffer jacket]
+    blazer: [tailored wool blazer, linen blazer, double-breasted blazer]
+    coat: [long wool overcoat, trench coat, parka coat, pea coat]
+    vest: [puffer vest, suit vest, fleece vest, knitted vest]
+  bottoms:
+    jeans: [blue denim jeans, skinny jeans, ripped jeans, wide-leg jeans]
+    chinos: [cotton chino trousers, slim chino pants, pleated chinos]
+    shorts: [denim shorts, cargo shorts, athletic shorts, chino shorts]
+    skirt: [pleated skirt, denim skirt, pencil skirt, midi skirt]
+  one_piece:
+    dress: [summer sundress, little black dress, wrap dress, maxi dress, shirt dress]
+    jumpsuit: [denim jumpsuit, utility jumpsuit, wide-leg jumpsuit, overalls]
+  shoes:
+    sneaker: [canvas sneakers, running sneakers, high-top sneakers, leather sneakers]
+    boot: [leather ankle boots, hiking boots, rain boots, chelsea boots]
+    sandal: [strappy sandals, flip-flop sandals, leather slide sandals, sport sandals]
+    loafer: [leather penny loafers, suede loafers, tassel loafers]
+  bags:
+    backpack: [school backpack, hiking backpack, leather backpack, laptop backpack]
+    handbag: [leather handbag, small shoulder handbag, quilted handbag, top-handle handbag]
+    tote bag: [canvas tote bag, printed tote bag, large leather tote bag, shopping tote bag]
+
+scenes:
+  default:
+    - "product photo of a {item} on a plain background, whole item visible"
+    - "a {item} on a wooden hanger hanging on a door, full view"
+    - "top-down photo of a {item} laid flat on a bed"
+    - "a {item} draped over a chair in a living room"
+    - "full body street-style photo of a person wearing a {item}"
+    - "a {item} hanging on a clothesline outdoors"
+    - "a {item} on a mannequin in a shop window"
+    - "a {item} on top of a pile of clothes in a thrift store"
+    - "a {item} folded in an open suitcase"
+    - "secondhand listing phone photo of a {item} on the floor"
+    - "a {item} on a rack in a clothing store"
+  shoes:
+    - "product photo of {item} on a plain background"
+    - "{item} on a wooden floor next to a door"
+    - "a person wearing {item} walking on a sidewalk, photo of the feet"
+    - "{item} on a shelf in a shoe store"
+    - "muddy {item} outside on grass"
+    - "{item} in an open shoe box"
+    - "secondhand listing phone photo of {item}"
+  bags:
+    - "product photo of a {item} on a plain background"
+    - "a {item} on a cafe table"
+    - "a person carrying a {item} on a city street"
+    - "a {item} hanging on a coat hook"
+    - "a {item} on the back seat of a car"
+    - "a {item} on a shelf in a store"
+    - "secondhand listing phone photo of a {item}"
+
+modifiers: [black, white, navy, red, olive green, beige, grey, brown, mustard yellow, light blue,
+         burgundy, pink, striped, plaid, patterned, faded]
+styles: [soft daylight, studio lighting, warm indoor light, overcast light, golden hour, flash photo]
+
+# Without it SD models mostly return close-ups of fabric.
+framing: whole item in frame
+
+clip_templates: ["a photo of a {}.", "a product photo of a {}.", "a photo of a {} on a hanger.",
+                 "a photo of a folded {}.", "a blurry photo of a {}.", "a close-up photo of a {}."]

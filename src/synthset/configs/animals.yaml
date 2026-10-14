@@ -1,0 +1,20 @@
+# Minimal second example: look-alike animal pairs (Animal-10N style).
+groups:
+  big_cats:
+    cheetah:
+    jaguar:
+  canines:
+    wolf: [grey wolf, timber wolf]
+    coyote:
+  apes:
+    chimpanzee:
+    orangutan:
+
+scenes:
+  default:
+    - "wildlife photo of a {item} in its natural habitat"
+    - "a {item} in a zoo enclosure"
+    - "close-up portrait of a {item}"
+    - "a {item} running, motion blur"
+
+styles: [morning light, overcast, golden hour, telephoto lens]

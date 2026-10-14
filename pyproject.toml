@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synthset"
+version = "0.1.0"
+description = "Synthetic image classification datasets with CLIP-verified labels"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "diffusers>=0.32",
+    "transformers>=4.45",
+    "accelerate>=1.0",
+    "bitsandbytes>=0.45",
+    "open_clip_torch>=2.26",
+    "numpy",
+    "pillow",
+    "pyyaml",
+]
+
+[project.scripts]
+synthset = "synthset.cli:main"
+
+[tool.setuptools.package-data]
+synthset = ["configs/*.yaml"]
