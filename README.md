@@ -14,7 +14,7 @@ within-group label flips look like real annotation mistakes.
 uv venv -p 3.10 && uv pip install -e .
 ```
 
-Runs on a 4 GB GPU: the SDXL-Turbo UNet is loaded in 8-bit and the text encoders run on the CPU.
+Runs on a 4 GB GPU: SDXL-Turbo UNet weights are stored in fp8 and the text encoders run on the CPU.
 
 ## Usage
 
@@ -60,10 +60,10 @@ them almost exactly.
 
 | Model | Steps | img/s |
 |---|---|---|
-| SDXL-Turbo, 8-bit UNet (default) | 2 | 0.35–0.58, bound by CPU text encoding |
+| SDXL-Turbo, fp8 UNet (default) | 2 | ~0.8 on the GPU; ~0.5 end to end, bound by CPU text encoding |
 | SD-Turbo (`--model sd-turbo`) | 1 | ~1.8, more artifacts |
 
 ## License
 
-Generated images fall under the
-[Stability AI non-commercial research license](https://huggingface.co/stabilityai/sdxl-turbo).
+SDXL-Turbo is under the [Stability AI Community License](https://huggingface.co/stabilityai/sdxl-turbo/blob/main/LICENSE.md):
+commercial use requires registration and is free below USD 1M annual revenue; you own the outputs.
